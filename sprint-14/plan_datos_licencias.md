@@ -1,28 +1,35 @@
 # Plan de datos y licencias
 
-**Proyecto:** ______ · **Responsable de datos:** _Adrian rodriguez_____ · **Última actualización:** ____26/11/2026__
+Proyecto: **Brief 3 · Asistente de FP (LLM/RAG)** · Responsable de datos: **[adrian Rodriguez]** · Última actualización: **26/11/2026**
 
 > Sin licencia clara no hay proyecto (R2). Si un dato no tiene licencia, no lo uséis: preguntad al docente.
 
 ## 1. Inventario de fuentes
-| ID | Nombre del conjunto | Fuente / enlace | Fecha de descarga | Licencia | ¿Permite uso académico / redistribución? | Formato y tamaño | ¿Datos personales? |
-|---|---|---|---|---|---|---|---|
-| D1 | | | | | | | sí / no |
-| D2 | | | | | | | |
 
-**Licencias frecuentes (orientativo, léelas siempre en la fuente):**
-- **CC BY 4.0:** libre uso con atribución. **CC BY-SA:** además, misma licencia al redistribuir. **CC BY-NC:** solo uso no comercial. **CC0:** dominio público.
-- **Licencias de datos abiertos de administraciones:** normalmente exigen citar la fuente y la fecha.
-- **Kaggle / Hugging Face:** cada conjunto tiene su propia licencia; **no asumas** que es libre.
+| ID | Nombre del conjunto | Fuente / enlace | Fecha de descarga | Licencia | ¿Permite uso académico / redistribución? | Formato y tamaño | ¿Datos personales? |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **D1** | Catálogo Nacional de Cualificaciones y Títulos de FP (TodoFP / MEFPD) | Ministerio de Educación, Formación Profesional y Deportes (`https://www.todofp.es`) | 26/11/2026 | Aviso legal MEFPD (reutilización de información del sector público, Ley 37/2007) | Sí, citando la fuente y fecha de actualización | PDF / HTML (~2-5 MB por ficha de ciclo) | No |
+| **D2** | Currículos y normativa de Formación Profesional en Canarias | Consejería de Educación, FP, Actividad Física y Deportes (`https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/`) | 26/11/2026 | CC BY 4.0 / Datos Abiertos Gobierno de Canarias | Sí, citando la fuente | PDF (~1-4 MB por decreto/currículo) | No |
+
+*(Nota: Si decides usar unos PDFs concretos de tu ciclo, sustituye o añade la URL exacta de descarga de esos documentos en la columna "Fuente / enlace").*
 
 ## 2. Descripción de las variables (diccionario de datos)
+
 | Variable | Tipo | Unidad | Significado | Valores válidos | % nulos |
-|---|---|---|---|---|---|
-| | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `id_documento` | Texto (string) | N/A | Identificador único del PDF o normativa oficial | Cadena alfanumérica (ej. `RD_IFCD107`) | |
+| `titulo_seccion` | Texto (string) | N/A | Título del módulo, apartado o artículo extraído | Texto libre no vacío | |
+| `contenido_texto` | Texto (string) | Caracteres | Fragmento (chunk) de texto extraído del documento oficial | Texto libre (100 - 1500 caracteres) | |
+| `url_fuente` | Texto (URL) | N/A | Enlace oficial al documento original para citar la respuesta | URL válida (`https://...`) | |
+
+*(Nota: El % de nulos se deja vacío hoy y se rellena en el Paso 5 al hacer el EDA)[cite: 7].*
 
 ## 3. Informe de calidad del dato (resumen del EDA)
+
+*(Se completa el día 2 con el EDA y el baseline)[cite: 8]*
+
 | Aspecto | Hallazgo | Acción tomada y justificación |
-|---|---|---|
+| :--- | :--- | :--- |
 | Nulos | | |
 | Duplicados | | |
 | Valores imposibles / outliers | | |
@@ -30,6 +37,11 @@
 | **Sesgo de muestreo** (¿quién o qué falta en los datos?) | | |
 | Desequilibrio de clases / periodos | | |
 | **Fuga de datos potencial** (variables que no se conocen al decidir) | | |
+
+## 4. Linaje del dato (de dónde viene y qué le hemos hecho)
+
+```text
+Fuente original (PDFs oficiales TodoFP / Consejería) -> descarga (26/11/2026) -> extracción de texto y limpieza (script) -> división en fragmentos/chunks (script) -> indexación / evaluación
 
 ## 4. Linaje del dato (de dónde viene y qué le hemos hecho)
 ```
