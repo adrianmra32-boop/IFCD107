@@ -1,0 +1,22 @@
+id_documento,centro,municipio,isla,ciclo_formativo,nivel,modalidad,url_fuente
+CAN_FP_LANZ_01,CIFP Zonzamas,Arrecife,Lanzarote,Sistemas Microinformáticos y Redes (SMR),Grado Medio,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_LANZ_02,IES Haría,Haría,Lanzarote,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_LANZ_03,IES Haría,Haría,Lanzarote,Sistemas Microinformáticos y Redes (SMR),Grado Medio,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_LANZ_04,IES San Bartolomé,San Bartolomé,Lanzarote,Sistemas Microinformáticos y Redes (SMR),Grado Medio,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_LANZ_05,CPFP Akacenter,Tías,Lanzarote,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Semipresencial / A distancia,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_GC_01,IES El Rincón,Las Palmas de Gran Canaria,Gran Canaria,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial / Semipresencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_GC_02,IES El Rincón,Las Palmas de Gran Canaria,Gran Canaria,Desarrollo de Aplicaciones Web (DAW),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_GC_03,IES Ana Luisa Benítez,Las Palmas de Gran Canaria,Gran Canaria,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_GC_04,CIFP Villa de Agüimes,Agüimes,Gran Canaria,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_GC_05,IES Lomo de la Herradura,Telde,Gran Canaria,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_GC_06,CIPFP CESUR Las Palmas,Las Palmas de Gran Canaria,Gran Canaria,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Semipresencial / A distancia,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_01,CIFP César Manrique,Santa Cruz de Tenerife,Tenerife,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial / Semipresencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_02,CIFP César Manrique,Santa Cruz de Tenerife,Tenerife,Desarrollo de Aplicaciones Web (DAW),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_03,CIFP César Manrique,Santa Cruz de Tenerife,Tenerife,Administración de Sistemas Informáticos en Red (ASIR),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_04,IES Puerto de la Cruz - Telesforo Bravo,Puerto de la Cruz,Tenerife,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_05,IES Canarias,San Cristóbal de La Laguna,Tenerife,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_06,CIFP Gran Sur,Adeje,Tenerife,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_07,IES San Juan de la Rambla,San Juan de la Rambla,Tenerife,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_TF_08,CIPFP CESUR Tenerife,Santa Cruz de Tenerife,Tenerife,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial / Semipresencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_LP_01,IES Villa de Mazo,Villa de Mazo,La Palma,Desarrollo de Aplicaciones Multiplataforma (DAM),Grado Superior,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
+CAN_FP_LP_02,IES José María Pérez Pulido,Los Llanos de Aridane,La Palma,Sistemas Microinformáticos y Redes (SMR),Grado Medio,Presencial,https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/
