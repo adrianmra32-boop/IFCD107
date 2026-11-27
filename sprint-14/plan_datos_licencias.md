@@ -2,42 +2,44 @@
 
 Proyecto: **Brief 3 · Asistente de FP (LLM/RAG)** · Responsable de datos: **[adrian Rodriguez]** · Última actualización: **26/11/2026**
 
-> Sin licencia clara no hay proyecto (R2). Si un dato no tiene licencia, no lo uséis: preguntad al docente.
+# Plan de Datos y Verificación de Licencias
 
-## 1. Inventario de fuentes
+Este documento detalla el origen, características, licencias y el linaje de tratamiento de los datos utilizados en el proyecto RAG de consultoría de Formación Profesional en Canarias (enfocado en DAM, DAW y ASIR).
 
-| ID | Nombre del conjunto | Fuente / enlace | Fecha de descarga | Licencia | ¿Permite uso académico / redistribución? | Formato y tamaño | ¿Datos personales? |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **D1** | Catálogo Nacional de Cualificaciones y Títulos de FP (TodoFP / MEFPD) | Ministerio de Educación, Formación Profesional y Deportes (`https://www.todofp.es`) | 26/11/2026 | Aviso legal MEFPD (reutilización de información del sector público, Ley 37/2007) | Sí, citando la fuente y fecha de actualización | PDF / HTML (~2-5 MB por ficha de ciclo) | No |
-| **D2** | Currículos y normativa de Formación Profesional en Canarias | Consejería de Educación, FP, Actividad Física y Deportes (`https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/`) | 26/11/2026 | CC BY 4.0 / Datos Abiertos Gobierno de Canarias | Sí, citando la fuente | PDF (~1-4 MB por decreto/currículo) | No |
+## 1. Fuentes de Datos
 
-*(Nota: Si decides usar unos PDFs concretos de tu ciclo, sustituye o añade la URL exacta de descarga de esos documentos en la columna "Fuente / enlace").*
+### D1 · Catálogo TodoFP (Ministerio de Educación y Formación Profesional - MEFPD)
+* **Enlace oficial:** `https://www.todofp.es`
+* **Tipo de recurso:** Fichas oficiales de títulos, módulos y requisitos de acceso de ámbito estatal.
+* **Licencia y marco legal:** Reutilización de información del sector público amparada por la **Ley 37/2007**, sobre reutilización de la información del sector público, permitiendo su uso comercial y no comercial siempre que no se altere el sentido de la información y se cite la fuente.
+* **Tamaño aproximado:** ~2–5 MB por ficha en formato PDF.
 
-## 2. Descripción de las variables (diccionario de datos)
+### D2 · Currículos de Formación Profesional de Canarias
+* **Enlace oficial:** `https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/`
+* **Tipo de recurso:** Decretos y ordenes autonómicas que regulan los currículos de los ciclos formativos en la Comunidad Autónoma de Canarias.
+* **Licencia y marco legal:** Aviso legal de la Consejería de Educación del Gobierno de Canarias. Se permite la reproducción y reutilización de los contenidos públicos siempre que se cite expresamente la autoría oficial y la fuente, verificando su compatibilidad abierta (equivalente a CC BY 4.0).
+* **Tamaño aproximado:** ~1–4 MB por decreto en formato PDF.
 
-| Variable | Tipo | Unidad | Significado | Valores válidos | % nulos |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `id_documento` | Texto (string) | N/A | Identificador único del PDF o normativa oficial | Cadena alfanumérica (ej. `RD_IFCD107`) | |
-| `titulo_seccion` | Texto (string) | N/A | Título del módulo, apartado o artículo extraído | Texto libre no vacío | |
-| `contenido_texto` | Texto (string) | Caracteres | Fragmento (chunk) de texto extraído del documento oficial | Texto libre (100 - 1500 caracteres) | |
-| `url_fuente` | Texto (URL) | N/A | Enlace oficial al documento original para citar la respuesta | URL válida (`https://...`) | |
+---
 
-*(Nota: El % de nulos se deja vacío hoy y se rellena en el Paso 5 al hacer el EDA)[cite: 7].*
+## 2. Linaje, Limpieza y Gestión de Duplicados
 
-## 3. Informe de calidad del dato (resumen del EDA)
+Para garantizar que la base vectorial y el proceso de recuperación funcionen con alta precisión, se aplica el siguiente pipeline de tratamiento sobre los documentos descargados (restringido al ámbito de DAM, DAW y ASIR):
 
-*(Se completa el día 2 con el EDA y el baseline)[cite: 8]*
+1. **Filtrado inicial:** Descarga selectiva únicamente de los documentos correspondientes a los ciclos de Grado Superior de Informática y Comunicaciones (DAM, DAW y ASIR), descartando normativas obsoletas o derogadas.
+2. **Deduplicación por Hash (SHA-256):** Cada fragmento o documento extraído pasa por una función de hash criptográfico (`id_documento`). Si se detectan bloques de texto repetidos entre las fichas estatales (D1) y autonómicas (D2), el sistema descarta automáticamente los duplicados para evitar redundancias en el índice vectorial.
+3. **Estructuración de Variables Clave:** Los datos se fragmentan (*chunking*) preservando metadatos estructurados:
+   * `id_documento`: Identificador único basado en hash del contenido.
+   * `titulo_seccion`: Título del módulo, real decreto o artículo normativo.
+   * `contenido_texto`: Texto limpio normalizado.
+   * `url_fuente`: Enlace directo al boletín u hoja oficial de origen.
 
-| Aspecto | Hallazgo | Acción tomada y justificación |
-| :--- | :--- | :--- |
-| Nulos | | |
-| Duplicados | | |
-| Valores imposibles / outliers | | |
-| Formatos y tipos | | |
-| **Sesgo de muestreo** (¿quién o qué falta en los datos?) | | |
-| Desequilibrio de clases / periodos | | |
-| **Fuga de datos potencial** (variables que no se conocen al decidir) | | |
+---
 
+## 3. Aislamiento del Set de Evaluación
+
+* Se ha generado un **set ciego de 45 preguntas** (`set_evaluacion_reservado.csv`) que incluye consultas reales sobre convalidaciones, módulos, horas y requisitos de acceso de DAM, DAW y ASIR.
+* Este conjunto de datos **no se emplea** durante la fase de desarrollo, afinamiento de *prompts* ni pruebas de *chunking*, garantizando una evaluación completamente objetiva del modelo baseline frente al sistema RAG final.
 ## 4. Linaje del dato (de dónde viene y qué le hemos hecho)
 
 ```text
