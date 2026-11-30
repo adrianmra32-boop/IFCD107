@@ -8,17 +8,13 @@ Este documento detalla el origen, características, licencias y el linaje de tra
 
 ## 1. Fuentes de Datos
 
-### D1 · Catálogo TodoFP (Ministerio de Educación y Formación Profesional - MEFPD)
-* **Enlace oficial:** `https://www.todofp.es`
-* **Tipo de recurso:** Fichas oficiales de títulos, módulos y requisitos de acceso de ámbito estatal.
-* **Licencia y marco legal:** Reutilización de información del sector público amparada por la **Ley 37/2007**, sobre reutilización de la información del sector público, permitiendo su uso comercial y no comercial siempre que no se altere el sentido de la información y se cite la fuente.
-* **Tamaño aproximado:** ~2–5 MB por ficha en formato PDF.
+## 1. Fuentes de datos
 
-### D2 · Currículos de Formación Profesional de Canarias
-* **Enlace oficial:** `https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/`
-* **Tipo de recurso:** Decretos y ordenes autonómicas que regulan los currículos de los ciclos formativos en la Comunidad Autónoma de Canarias.
-* **Licencia y marco legal:** Aviso legal de la Consejería de Educación del Gobierno de Canarias. Se permite la reproducción y reutilización de los contenidos públicos siempre que se cite expresamente la autoría oficial y la fuente, verificando su compatibilidad abierta (equivalente a CC BY 4.0).
-* **Tamaño aproximado:** ~1–4 MB por decreto en formato PDF.
+| Fuente | Qué es | Enlace exacto | Licencia o aviso legal (frase literal) | Consultado el | Tamaño |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **D1 · Normativa estatal (TodoFP / BOE)** | Fichas y Reales Decretos de DAM (RD 450/2010), DAW (RD 686/2010) y ASIR (RD 1629/2009): acceso, módulos, horas y resultados de aprendizaje. | • RD DAM: `https://www.boe.es/buscar/pdf/2010/BOE-A-2010-8067-consolidado.pdf`<br>• RD DAW: `https://www.boe.es/buscar/pdf/2010/BOE-A-2010-9269-consolidado.pdf`<br>• RD ASIR: `https://www.boe.es/buscar/pdf/2009/BOE-A-2009-18355-consolidado.pdf`<br>• Portal fichas: `https://www.todofp.es/que-estudiar/loe/informatica-comunicaciones.html` | **Aviso legal TodoFP:** *"Se autoriza la reproducción total o parcial de los contenidos del Portal, siempre que se cite expresamente su origen público."*<br>**Aviso legal BOE (Propiedad Intelectual):** *"De conformidad con lo dispuesto en el artículo 13 del Texto Refundido de la Ley de Propiedad Intelectual, no son objeto de propiedad intelectual las disposiciones legales o reglamentarias y sus correspondientes proyectos, las resoluciones de los órganos jurisdiccionales y los actos, acuerdos, deliberaciones y dictámenes de los organismos públicos."* | 30/11/2026 | 6 PDFs · 214 páginas (~4,2 MB) |
+| **D2 · Currículo de Canarias (Consejería de Educación / BOC)** | Decretos y órdenes del currículo canario de los tres ciclos formativos en la Comunidad Autónoma de Canarias. | • DAM (Decreto 83/2012): `https://www.gobiernodecanarias.org/boc/2012/214/001.html`<br>• DAW (Decreto 84/2012): `https://www.gobiernodecanarias.org/boc/2012/215/001.html`<br>• ASIR (Decreto 85/2012): `https://www.gobiernodecanarias.org/boc/2012/216/001.html` | **Aviso legal Gobierno de Canarias / BOC:** *"Los textos que se ofrecen en esta edición electrónica tienen carácter meramente informativo y carecen de validez oficial. De acuerdo con el artículo 13 del Real Decreto Legislativo 1/1996 (TRLPI), las disposiciones legales y reglamentarias no son objeto de propiedad intelectual, permitiéndose su reproducción citando la fuente (Boletín Oficial de Canarias)."* | 30/11/2026 | 3 PDFs · 186 páginas (~3,1 MB) |
+| **D3 · Centros que imparten Informática en Canarias** (`datos_fp_informatica_canarias.csv`) | 17 filas verificadas (tras depurar 4 centros no contrastados en el catálogo oficial): centro, municipio, isla, ciclo, nivel y modalidad. | `https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias/resource/5f8a363c-8d41-421b-a132-0872792c8451` | **Aviso legal Datos Abiertos de Canarias (Apartado 3):** *"Los conjuntos de datos publicados en el portal Datos Abiertos de Canarias se ofrecen bajo los términos de la licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0), salvo que se indique expresamente lo contrario en la ficha del recurso, debiendo citarse al Gobierno de Canarias como fuente de los datos."* | 30/11/2026 | 17 filas (depurado) |
 
 ---
 
