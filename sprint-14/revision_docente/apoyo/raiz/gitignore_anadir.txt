@@ -1,0 +1,6 @@
+# Añade estas líneas a .gitignore (crea el fichero si no existe)
+data/pdf/
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/

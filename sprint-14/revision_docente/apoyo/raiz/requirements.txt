@@ -1,0 +1,9 @@
+# Versiones probadas del kit (Python 3.13). Si en Colab alguna no instala, anota la que uses.
+pandas==2.2.3
+numpy==2.3.5
+scikit-learn==1.8.0
+matplotlib==3.10.8
+pdfplumber==0.11.11
+jupyter
+# Sprint 15 (añade las que uses): sentence-transformers, chromadb o faiss-cpu
+# Sprint 16: streamlit
