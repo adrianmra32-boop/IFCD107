@@ -13,11 +13,9 @@ Este documento detalla el origen, características, licencias y el linaje de tra
 | Fuente | Qué es | Enlace exacto | Licencia o aviso legal (frase literal) | Consultado el | Tamaño |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **D1 · Normativa estatal (TodoFP / BOE)** | Fichas y Reales Decretos de DAM (RD 450/2010), DAW (RD 686/2010) y ASIR (RD 1629/2009): acceso, módulos, horas y resultados de aprendizaje. | 1. Desarrollo de Aplicaciones Multiplataforma (DAM) - BOE
-    "https://www.boe.es/boe/dias/2010/05/20/pdfs/BOE-A-2010-8067.pdf",
-    
+    "https://www.boe.es/boe/dias/2010/05/20/pdfs/BOE-A-2010-8067.pdf",  
     # 2. Desarrollo de Aplicaciones Web (DAW) - BOE
-    "https://www.boe.es/boe/dias/2010/06/12/pdfs/BOE-A-2010-9269.pdf",
-    
+    "https://www.boe.es/boe/dias/2010/06/12/pdfs/BOE-A-2010-9269.pdf",  
     # 3. Administración de Sistemas Informáticos en Red (ASIR) - BOE
     "https://www.boe.es/boe/dias/2009/11/18/pdfs/BOE-A-2009-18355.pdf",
      | **Aviso legal TodoFP:** *"Se autoriza la reproducción total o parcial de los contenidos del Portal, siempre que se cite expresamente su origen público."*<br>**Aviso legal BOE (Propiedad Intelectual):** *"De conformidad con lo dispuesto en el artículo 13 del Texto Refundido de la Ley de Propiedad Intelectual, no son objeto de propiedad intelectual las disposiciones legales o reglamentarias y sus correspondientes proyectos, las resoluciones de los órganos jurisdiccionales y los actos, acuerdos, deliberaciones y dictámenes de los organismos públicos."* | 30/11/2026 | 6 PDFs · 214 páginas (~4,2 MB) |
