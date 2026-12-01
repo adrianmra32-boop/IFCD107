@@ -10,7 +10,7 @@
 
 | Pregunta | Mi respuesta (sí / no / en parte, y una frase de evidencia) |
 |---|---|
-| ¿La ficha se entregó antes de las 14:30 del día 1 y tiene el **go** del docente? | |
+| ¿La ficha se entregó antes de las 14:30 del día 1 y tiene el **go** del docente? | |Sí; se ha entregado la ficha de proyecto acotada al MVP de Asistente de FP en fecha 26/11/2026.
 | ¿Los datos son reales, con **fuente y licencia**, y el script o enlace de descarga funciona? | |
 | ¿El EDA incluye informe de calidad (nulos, duplicados, sesgos, linaje)? | |
 | ¿El baseline usa una métrica técnica definida **antes** de mirar resultados? | |
