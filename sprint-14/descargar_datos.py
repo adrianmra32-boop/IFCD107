@@ -44,13 +44,13 @@ FUENTES = [
     "https://www.boe.es/boe/dias/2009/11/18/pdfs/BOE-A-2009-18355.pdf",
     
     # 4. Currículo de DAM en Canarias (Portal de Formación Profesional de Canarias)
-    "https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/ensenanzas/ciclos/grado_superior/desarrollo_aplicaciones_multiplataforma/",
+    "https://www.gobiernodecanarias.org/boc/2012/214/001.html",
     
     # 5. Currículo de DAW en Canarias
-    "https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/ensenanzas/ciclos/grado_superior/desarrollo_aplicaciones_web/",
+    "https://www.gobiernodecanarias.org/boc/2012/215/001.html",
     
     # 6. Currículo de ASIR en Canarias
-    "https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/ensenanzas/ciclos/grado_superior/administracion_sistemas_informaticos_red/"
+    "https://www.gobiernodecanarias.org/boc/2012/216/001.html"
 ]
 
 HUELLA = ""  # SHA-256 de data/corpus.csv. Se rellena tras la primera ejecución correcta.
