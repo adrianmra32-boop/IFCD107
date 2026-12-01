@@ -42,11 +42,11 @@ Fuente original (PDFs oficiales TodoFP / Consejería) -> descarga (26/11/2026) -
 ```text
 PDFs oficiales (D1 y D2) + CSV Centros Canarias (D3) -> descarga (30/11/2026) -> texto limpio (pypdf/pdfplumber) y depuración de centros -> fragmentos por apartado -> sin duplicados (SHA-256) -> data/corpus.csv
 ```
-Script de descarga y preparación: sprint-14/descargar_datos.py (ejecutado con descarga de PDFs oficiales y carga de datos_fp_informatica_canarias.csv depurado a 17 filas contrastadas).
+## Script de descarga y preparación: sprint-14/descargar_datos.py (ejecutado con descarga de PDFs oficiales y carga de datos_fp_informatica_canarias.csv depurado a 17 filas contrastadas).
 
-Huella (SHA-256) de datos_fp_informatica_canarias.csv (17 filas verificadas): 2a9c0e0eb19bd0dad305f663af21be626f5e21e1c9e4537bdf3667414d1d6870 (nota: la huella de data/corpus.csv completo se imprime al ejecutar la celda final de 01_eda.ipynb).
+## Huella (SHA-256) de datos_fp_informatica_canarias.csv (17 filas verificadas): 2a9c0e0eb19bd0dad305f663af21be626f5e21e1c9e4537bdf3667414d1d6870 (nota: la huella de data/corpus.csv completo se imprime al ejecutar la celda final de 01_eda.ipynb).
 
-¿Se puede recrear todo desde el README? Sí (verificado siguiendo las instrucciones de instalación de requirements.txt y ejecución secuencial del pipeline en entorno limpio).
+## ¿Se puede recrear todo desde el README? Sí (verificado siguiendo las instrucciones de instalación de requirements.txt y ejecución secuencial del pipeline en entorno limpio).
 ## 5. Partición de datos
 
 * **Corpus de conocimiento:** No se divide en *train/val/test*; constituye el índice vectorial completo sobre el que realiza las búsquedas el sistema RAG para recuperar los fragmentos normativos.
