@@ -29,6 +29,5 @@
 | Análisis y comunicación al cliente |4|La pregunta de negocio y las métricas de ahorro de tiempo están claramente cuantificadas frente a la búsqueda manual. |Refinar la interfaz de usuario en el demostrador del Sprint 18. |
 | IA responsable |4|Se verifica la ausencia de datos personales y se implementa control estricto de alucinaciones basadas exclusivamente en contexto. |Añadir avisos de transparencia más visibles en la interfaz. |
 
-- **Lo que más me costó fue**
-- Lo que más me costó fue la extracción y estructuración de los datos normativos de los PDFs oficiales de los Reales Decretos y Decretos autonómicos, porque su formato exige parsers precisos para evitar errores en las tablas de módulos y horas.
-- **He usado IA para** He usado IA para estructurar el código de limpieza y parseo de los documentos, y lo que he comprobado a mano es la veracidad de los enlaces de descarga oficiales, las licencias y el contenido exacto del set reservado de evaluación.
+- **Lo que más me costó fue**la extracción y estructuración de los datos normativos de los PDFs oficiales de los Reales Decretos y Decretos autonómicos, porque su formato exige parsers precisos para evitar errores en las tablas de módulos y horas.
+- **He usado IA** para estructurar el código de limpieza y parseo de los documentos, y lo que he comprobado a mano es la veracidad de los enlaces de descarga oficiales, las licencias y el contenido exacto del set reservado de evaluación.
