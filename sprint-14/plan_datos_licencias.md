@@ -48,14 +48,19 @@ Huella (SHA-256) de datos_fp_informatica_canarias.csv (17 filas verificadas): 2a
 
 ¿Se puede recrear todo desde el README? Sí (verificado siguiendo las instrucciones de instalación de requirements.txt y ejecución secuencial del pipeline en entorno limpio).
 ## 5. Partición de datos
-- Estrategia: aleatoria estratificada · por fechas (series) · por grupos (p. ej. por usuario / imagen del mismo objeto).
-- Tamaños: entrenamiento ___ · validación ___ · test ___ (**el test no se toca hasta que haya un modelo candidato**, y entonces se mira una sola vez).
-- Justificación de por qué evita fugas: ______
+
+* **Corpus de conocimiento:** No se divide en *train/val/test*; constituye el índice vectorial completo sobre el que realiza las búsquedas el sistema RAG para recuperar los fragmentos normativos.
+* **Preguntas de evaluación:** Se dividen estrictamente en dos conjuntos independientes:
+  * **`set_desarrollo.csv`:** Conjunto de 10–12 preguntas redactadas tras revisar el corpus, utilizado exclusivamente para iterar, ajustar hiperparámetros (tamaño de fragmento, solapamiento) y comparar configuraciones durante los Sprints 14 y 15.
+  * **`set_evaluacion_reservado.csv`:** Conjunto ciego de 48 preguntas (45 consultas técnicas + 3 intentos de engaño). **El set reservado no se toca jamás** hasta tener el modelo candidato final, evaluándose una única vez en el Sprint 16 para obtener una métrica de rendimiento objetiva y sin sesgos[cite: 3, 5, 6].
+* **Por qué evita fugas (*data leakage*):** El índice vectorial se construye exclusivamente a partir de los documentos normativos oficiales (D1, D2 y D3), nunca con las preguntas ni con las respuestas esperadas. Las preguntas de desarrollo se redactan consultando el corpus, mientras que las reservadas se mantienen completamente aisladas para evitar que el sistema memorice las respuestas durante las pruebas de diseño[cite: 5, 6].
 
 ## 6. Privacidad y RGPD
-- ¿Hay datos personales? sí / no. Si sí: base legal, minimización, anonimización / seudonimización, quién accede: ______
-- ¿Hay datos de menores, salud, biometría u otras categorías especiales? sí / no (si sí, **consultad al docente antes de seguir**).
-- Datos que **no** subiremos al repositorio: ______ (ponerlos en `.gitignore`).
+
+* **¿Hay datos personales?** No. Los documentos procesados contienen únicamente normativa pública oficial (reales decretos, boletines oficiales) y un listado público institucional de centros educativos de Canarias. Se ha verificado mediante un escaneo automatizado en `01_eda.ipynb` que el corpus no almacena correos electrónicos, DNI ni teléfonos particulares.
+* **¿Datos de menores, salud, biometría u otras categorías especiales?** No; la información tratada es puramente educativa, administrativa y legislativa.
+* **Trazabilidad en el demostrador:** El asistente RAG no registrará ni almacenará las consultas (prompts) introducidas por las personas usuarias ni datos identificativos de sesión en el demostrador del Sprint 18[cite: 6].
+* **Datos excluidos del repositorio (`.gitignore`):** No se suben al control de versiones de GitHub los PDFs descargados en bruto (`data/raw/`), las claves de API ni el fichero de variables de entorno (`.env`), garantizando la seguridad del repositorio[cite: 6].
 
 ## 7. Atribución y cita (pegar tal cual en la memoria)
 > Fuente, autor / organismo, título, año, versión, enlace, licencia.
