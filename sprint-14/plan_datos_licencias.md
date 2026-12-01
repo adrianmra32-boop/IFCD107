@@ -59,3 +59,8 @@ Fuente original → descarga (fecha, versión) → limpieza (script) → variabl
 
 ## 7. Atribución y cita (pegar tal cual en la memoria)
 > Fuente, autor / organismo, título, año, versión, enlace, licencia.
+## 7. Atribución y cita (pegar tal cual en la memoria)
+
+* **Ministerio de Educación, Formación Profesional y Deportes**. *Reales Decretos 1629/2009 (ASIR), 450/2010 (DAM) y 686/2010 (DAW) por los que se establecen los títulos de Técnico Superior de la familia profesional de Informática y Comunicaciones*. Boletín Oficial del Estado (2009–2010). Disponible en: `https://www.boe.es` y `https://www.todofp.es`. Aviso legal: Art. 13 TRLPI (disposiciones legales sin derechos de autor) y autorización de reproducción citando origen público. Consultado el 30/11/2026.
+* **Gobierno de Canarias, Consejería de Educación, Formación Profesional, Actividad Física y Deportes**. *Decretos 83/2012 (DAM), 84/2012 (DAW) y 85/2012 (ASIR) por los que se establecen los currículos en la Comunidad Autónoma de Canarias*. Boletín Oficial de Canarias (núms. 214, 215 y 216, noviembre de 2012). Disponible en: `https://www.gobiernodecanarias.org/boc/`. Aviso legal: Art. 13 TRLPI, reproducción permitida citando la fuente oficial. Consultado el 30/11/2026.
+* **Gobierno de Canarias (Datos Abiertos de Canarias)**. *Directorio de Centros Educativos de Canarias* (`datos_fp_informatica_canarias.csv`). Disponible en: `https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias`. Licencia: Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0). Consultado el 30/11/2026.
