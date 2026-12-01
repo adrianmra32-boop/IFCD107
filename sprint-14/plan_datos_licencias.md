@@ -39,14 +39,14 @@ Para garantizar que la base vectorial y el proceso de recuperación funcionen co
 ```text
 Fuente original (PDFs oficiales TodoFP / Consejería) -> descarga (26/11/2026) -> extracción de texto y limpieza (script) -> división en fragmentos/chunks (script) -> indexación / evaluación
 
-## 4. Linaje del dato (de dónde viene y qué le hemos hecho)
+```text
+PDFs oficiales (D1 y D2) + CSV Centros Canarias (D3) -> descarga (30/11/2026) -> texto limpio (pypdf/pdfplumber) y depuración de centros -> fragmentos por apartado -> sin duplicados (SHA-256) -> data/corpus.csv
 ```
-Fuente original → descarga (fecha, versión) → limpieza (script) → variables derivadas (script) → partición train / val / test → modelo
-```
-- Script de descarga / preparación: `sprint-14/descargar_datos.py` *(o el enlace de descarga del README)*.
-- **Huella (hash) del conjunto final:** ______ *(ver notebook S15_01)*.
-- ¿Se puede recrear todo desde el README? sí / no.
+Script de descarga y preparación: sprint-14/descargar_datos.py (ejecutado con descarga de PDFs oficiales y carga de datos_fp_informatica_canarias.csv depurado a 17 filas contrastadas).
 
+Huella (SHA-256) de datos_fp_informatica_canarias.csv (17 filas verificadas): 2a9c0e0eb19bd0dad305f663af21be626f5e21e1c9e4537bdf3667414d1d6870 (nota: la huella de data/corpus.csv completo se imprime al ejecutar la celda final de 01_eda.ipynb).
+
+¿Se puede recrear todo desde el README? Sí (verificado siguiendo las instrucciones de instalación de requirements.txt y ejecución secuencial del pipeline en entorno limpio).
 ## 5. Partición de datos
 - Estrategia: aleatoria estratificada · por fechas (series) · por grupos (p. ej. por usuario / imagen del mismo objeto).
 - Tamaños: entrenamiento ___ · validación ___ · test ___ (**el test no se toca hasta que haya un modelo candidato**, y entonces se mira una sola vez).
