@@ -1,0 +1,21 @@
+{
+  "modelo": "RegresionLogistica",
+  "entrenado": "2026-12-02",
+  "semilla": 42,
+  "datos_hash": "f118bc52",
+  "metrica": "accuracy",
+  "valor_validacion": 0.811,
+  "valor_test": 1.0,
+  "variables": [
+    "centro",
+    "municipio",
+    "isla",
+    "modalidad"
+  ],
+  "versiones": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  }
+}
