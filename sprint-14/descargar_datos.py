@@ -33,24 +33,42 @@ import pdfplumber
 #    cita literal del aviso legal que hayas comprobado (la misma que va en plan_datos_licencias.md).
 # --------------------------------------------------------------------------------------
 FUENTES = [
-   FUENTES = [
     # 1. Desarrollo de Aplicaciones Multiplataforma (DAM) - BOE
-    "https://www.boe.es/boe/dias/2010/05/20/pdfs/BOE-A-2010-8067.pdf",
-    
+    {
+        "id": "RD450_DAM",
+        "url": "https://www.boe.es/boe/dias/2010/05/20/pdfs/BOE-A-2010-8067.pdf",
+        "licencia": "Reutilización autorizada (Aviso legal BOE)",
+    },
     # 2. Desarrollo de Aplicaciones Web (DAW) - BOE
-    "https://www.boe.es/boe/dias/2010/06/12/pdfs/BOE-A-2010-9269.pdf",
-    
+    {
+        "id": "RD686_DAW",
+        "url": "https://www.boe.es/boe/dias/2010/06/12/pdfs/BOE-A-2010-9269.pdf",
+        "licencia": "Reutilización autorizada (Aviso legal BOE)",
+    },
     # 3. Administración de Sistemas Informáticos en Red (ASIR) - BOE
-    "https://www.boe.es/boe/dias/2009/11/18/pdfs/BOE-A-2009-18355.pdf",
-    
-    # 4. Currículo de DAM en Canarias (Portal de Formación Profesional de Canarias)
-    "https://www.gobiernodecanarias.org/boc/2012/214/001.html",
-    
-    # 5. Currículo de DAW en Canarias
-    "https://www.gobiernodecanarias.org/boc/2012/215/001.html",
-    
-    # 6. Currículo de ASIR en Canarias
-    "https://www.gobiernodecanarias.org/boc/2012/216/001.html"
+    {
+        "id": "RD1629_ASIR",
+        "url": "https://www.boe.es/boe/dias/2009/11/18/pdfs/BOE-A-2009-18355.pdf",
+        "licencia": "Reutilización autorizada (Aviso legal BOE)",
+    },
+    # 4. Currículo de DAM en Canarias - BOC 
+    {
+        "id": "BOC_DAM",
+        "url": "https://www.gobiernodecanarias.org/boc/2012/214/001.html",
+        "licencia": "Aviso legal Gobierno de Canarias",
+    },
+    # 5. Currículo de DAW en Canarias - BOC
+    {
+        "id": "BOC_DAW",
+        "url": "https://www.gobiernodecanarias.org/boc/2012/215/001.html",
+        "licencia": "Aviso legal Gobierno de Canarias",
+    },
+    # 6. Currículo de ASIR en Canarias - BOC
+    {
+        "id": "BOC_ASIR",
+        "url": "https://www.gobiernodecanarias.org/boc/2012/216/001.html",
+        "licencia": "Aviso legal Gobierno de Canarias",
+    },
 ]
 
 HUELLA = ""  # SHA-256 de data/corpus.csv. Se rellena tras la primera ejecución correcta.
