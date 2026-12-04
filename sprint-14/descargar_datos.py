@@ -144,8 +144,8 @@ def trocear(lineas, doc_id):
             actual = f"{actual} {frase}".strip()
         if actual:
             partes.append(actual)
-        if len(partes) > 1 and len(partes[-1]) < MIN_CHARS:   # cola demasiado corta: se une a la anterior
-            partes[-2] += " " + partes.pop()
+       if len(partes) >= 2 and len(partes[-1]) < MIN_CHARS:
+    partes[-2] += " " + partes.pop()
         for i, parte in enumerate(partes, 1):
             etiqueta = f"{doc_id} · {titulo}" + (f" (parte {i})" if len(partes) > 1 else "")
             fragmentos.append((etiqueta, parte))
