@@ -1,11 +1,11 @@
 id,fecha,responsable,modelo,hiperparametros,datos_hash,semilla,metrica,valor_cv,desv_cv,tiempo_s,notas
-1,2026-12-02 12:01,Ana,Baseline,"{""strategy"": ""prior""}",f118bc52,42,accuracy,0.8111,0.0157,0.03,referencia mínima
+1,2026-12-02 12:01,adrian,Baseline,"{""strategy"": ""prior""}",f118bc52,42,accuracy,0.8111,0.0157,0.03,referencia mínima
 2,2026-12-02 12:01,adrian,RegresionLogistica,"{""C"": 1.0}",f118bc52,42,accuracy,0.8111,0.0157,0.05,
 3,2026-12-02 12:01,adrian,RandomForest,"{""n_estimators"": 100}",f118bc52,42,accuracy,0.8111,0.0157,0.51,
 4,2026-12-02 12:01,adrian,RandomForest,"{""min_samples_leaf"": 5, ""n_estimators"": 200}",f118bc52,42,accuracy,0.8111,0.0157,1.17,
-5,2026-12-02 12:01,Luis,HistGradientBoosting,"{""defecto"": true}",f118bc52,42,accuracy,0.8111,0.0157,0.09,
+5,2026-12-02 12:01,adrian,HistGradientBoosting,"{""defecto"": true}",f118bc52,42,accuracy,0.8111,0.0157,0.09,
 6,2026-12-02 12:01,adrian,RandomForest_prof3,"{""max_depth"": 3, ""min_samples_leaf"": 5, ""n_estimators"": 200}",f118bc52,42,accuracy,0.8111,0.0157,1.29,ajuste de profundidad
 7,2026-12-02 12:01,adrian,RandomForest_prof6,"{""max_depth"": 6, ""min_samples_leaf"": 5, ""n_estimators"": 200}",f118bc52,42,accuracy,0.8111,0.0157,1.14,ajuste de profundidad
 8,2026-12-02 12:01,adrian,RandomForest_prof10,"{""max_depth"": 10, ""min_samples_leaf"": 5, ""n_estimators"": 200}",f118bc52,42,accuracy,0.8111,0.0157,1.08,ajuste de profundidad
 9,2026-12-02 12:01,adrian,RedNeuronal_MLP,"{""hidden_layer_sizes"": ""(32, 16)"", ""max_iter"": 500}",f118bc52,42,accuracy,0.8111,0.0157,0.29,
-10,2026-12-02 12:38,Ana,LogisticaConFuga,"{""C"": 1.0}",f118bc52,42,accuracy,0.8111,0.0157,0.16,ALARMA: AUC sospechosamente alto (fuga: reembolso_emitido)
+10,2026-12-02 12:38,adrian,LogisticaConFuga,"{""C"": 1.0}",f118bc52,42,accuracy,0.8111,0.0157,0.16,ALARMA: AUC sospechosamente alto (fuga: reembolso_emitido)
