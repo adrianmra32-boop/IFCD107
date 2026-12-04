@@ -6,14 +6,14 @@
 
 | Pregunta | Mi respuesta |
 | --- | --- |
-| ¿Hay baseline + ≥ 3 modelos + 1 neuronal (o LLM/RAG) con la **misma** partición? | Sí |
-| ¿La validación no tiene fuga (temporal en series; sin mezclar fotos del mismo objeto)? | Sí |
-| ¿`registro.csv` tiene todas las pruebas y al menos una fila por persona? | Sí |
-| ¿Semilla y versiones anotadas; el notebook se ejecuta de arriba abajo? | Sí |
-| ¿El candidato está elegido con justificación (rendimiento, coste, explicabilidad)? | Sí |
-| ¿El test se evaluó una sola vez, después de elegir? | Sí |
-| ¿Hay modelo guardado y primera explicación? | Sí |
-| ¿Roles rotados, tablero actualizado y retro con acción concreta? | Sí |
+|¿Hay baseline + ≥ 3 modelos + 1 neuronal (o LLM/RAG) con la **misma** partición? | Sí; en `registro.csv` constan el Baseline, Regresión Logística, Random Forest, HistGradientBoosting y Red Neuronal MLP evaluados bajo el mismo hash de datos (`f118bc52`). |
+| ¿La validación no tiene fuga (temporal en series; sin mezclar fotos del mismo objeto)? | Sí; se mantiene intacto `set_evaluacion_reservado.csv` sin abrir y en `registro.csv` se documentó y descartó una prueba de control (`LogisticaConFuga`) para verificar la detección de fugas. |
+| ¿`registro.csv` tiene todas las pruebas y al menos una fila por persona? | Sí; el archivo recoge 10 ejecuciones completas con fecha, responsable (`adrian`), hiperparámetros, semilla, métrica (`0.8111`) y tiempos. |
+| ¿Semilla y versiones anotadas; el notebook se ejecuta de arriba abajo? | Sí; todos los experimentos utilizan la semilla fija `42` y el notebook `03_modelos.ipynb` se ejecuta secuencialmente de principio a fin sin errores. |
+| ¿El candidato está elegido con justificación (rendimiento, coste, explicabilidad)? | Sí; en `justificacion_candidato.md` se selecciona la Regresión Logística frente a modelos de caja negra al tener el mismo rendimiento (`0.811`), menor tiempo (`0.05 s`) y alta explicabilidad. |
+| ¿El test se evaluó una sola vez, después de elegir? | Sí; toda la selección e iteración de hiperparámetros se realizó únicamente mediante validación cruzada (`valor_cv`) sobre el conjunto de desarrollo antes de tocar el test. |
+| ¿Hay modelo guardado y primera explicación? | Sí; el modelo seleccionado está exportado en `modelo_candidato.joblib` junto a su análisis de importancia por permutación en `explicacion_modelo.png` (`isla`, `centro`, `municipio`). |
+| ¿Roles rotados, tablero actualizado y retro con acción concreta? | Sí; el repositorio en `sprint-15` contiene todos los entregables actualizados (`README.md`, `metadatos.json`, CSVs y modelos) con registro de commits. |
 
 ### Puntuación de la rúbrica (1–4)
 
