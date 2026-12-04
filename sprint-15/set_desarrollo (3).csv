@@ -1,0 +1,13 @@
+﻿id,pregunta,respuesta_esperada,fuente,tipo
+DEV_01,¿Cuál es la duración total en horas del ciclo formativo de Desarrollo de Aplicaciones Multiplataforma?,La duración total es de 2000 horas.,RD450_DAM · Artículo 10. Módulos profesionales.,directa
+DEV_02,¿Qué competencia general define al título de Técnico Superior en Desarrollo de Aplicaciones Web?,"Desarrollar, implantar y mantener aplicaciones web...",RD686_DAW · Artículo 4. Competencia general.,directa
+DEV_03,¿A qué familia profesional pertenece el ciclo de Administración de Sistemas Informáticos en Red?,Informática y Comunicaciones.,RD1629_ASIR · Artículo 2. Identificación.,directa
+DEV_04,¿Cuál es el nivel de cualificación profesional del título de Técnico Superior en Administración de Sistemas Informáticos en Red?,Nivel 3 de cualificación profesional.,RD1629_ASIR · Artículo 2. Identificación.,directa
+DEV_05,¿Qué requisitos académicos permiten el acceso directo a los ciclos formativos de grado superior de Informática?,Estar en posesión del título de Bachiller...,RD450_DAM · Artículo 14. Acceso y vinculación a otros estudios.,directa
+DEV_06,¿Cuántas horas tiene asignadas el módulo profesional de Formación en Centros de Trabajo (FCT) en el currículo de DAM?,Las horas establecidas en la normativa del módulo de FCT.,RD450_DAM · Módulo Profesional: Formación en Centros de Trabajo (parte 1),directa
+DEV_07,¿Qué módulo profesional de DAW trata sobre el despliegue de aplicaciones en servidores web?,Despliegue de aplicaciones Web.,RD686_DAW · Módulo Profesional: Despliegue de aplicaciones Web. (parte 1),directa
+DEV_08,¿Qué módulos profesionales forman parte del ciclo de ASIR según su normativa básica?,Los módulos profesionales enumerados en el artículo de módulos.,RD1629_ASIR · Artículo 10. Módulos profesionales.,directa
+DEV_09,¿En qué consiste el módulo de Proyecto en los ciclos formativos de grado superior como DAW?,Es un módulo que sintetiza los objetivos del ciclo.,RD686_DAW · Módulo Profesional: Proyecto de desarrollo de aplicaciones Web. (parte 1),directa
+DEV_10,¿Qué salidas profesionales tiene un titulado en Desarrollo de Aplicaciones Multiplataforma?,"Programador de aplicaciones, analista programador, etc.",RD450_DAM · Artículo 7. Entorno profesional.,directa
+DEV_11,¿Qué requisitos de titulación debe cumplir el profesorado para impartir módulos en ASIR?,Estar en posesión de las titulaciones universitarias o equivalentes requeridas.,RD1629_ASIR · Artículo 12. Profesorado. (parte 1),directa
+DEV_12,¿Cuál es la fecha límite para solicitar la beca de transporte universitario en la Universidad de La Laguna?,No disponible en el corpus.,(ninguna),sin_respuesta
