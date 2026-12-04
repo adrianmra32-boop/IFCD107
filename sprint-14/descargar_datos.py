@@ -54,19 +54,19 @@ FUENTES = [
     # 4. Currículo de DAM en Canarias - BOC 
     {
         "id": "BOC_DAM",
-        "url": "https://www.gobiernodecanarias.org/boc/2012/214/001.html",
+        "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2012-214-5397.pdf",
         "licencia": "Aviso legal Gobierno de Canarias",
     },
     # 5. Currículo de DAW en Canarias - BOC
     {
         "id": "BOC_DAW",
-        "url": "https://www.gobiernodecanarias.org/boc/2012/215/001.html",
+        "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2012-215-5437.pdf",
         "licencia": "Aviso legal Gobierno de Canarias",
     },
     # 6. Currículo de ASIR en Canarias - BOC
     {
         "id": "BOC_ASIR",
-        "url": "https://www.gobiernodecanarias.org/boc/2012/216/001.html",
+        "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2012-216-5471.pdf",
         "licencia": "Aviso legal Gobierno de Canarias",
     },
 ]
