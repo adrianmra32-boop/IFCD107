@@ -1,14 +1,15 @@
-# Autoevaluación · Sprint 15 (Adrian)
+# Autoevaluación · Sprint 15 (Adrián)
+
+> **Borrador de referencia (10/12/2026)** con las cifras reales de la versión de referencia. Adrián debe leerlo, corregir lo que no sea cierto y hacerlo suyo.
 
 ## Estado real del entregable
-- **Recuperación y experimentos:** se ha trabajado sobre `corpus.csv` (445 fragmentos) y `set_desarrollo.csv` utilizando `src/recuperadores.py` y el cuaderno `03_modelos.ipynb`. Se evaluaron configuraciones de recuperación midiendo **Hit@3** con **200 remuestreos bootstrap** y semilla `42`, registrando los resultados en `registro.csv` y exportando el mejor candidato en `metadatos.json`.
-- **Limpieza y coherencia:** se limpiaron las filas antiguas del formato de clasificación (`12` columnas / `accuracy`) que mezclaban esquemas incompatibles y se unificó el registro con los campos de recuperación (`modelo`, `parametros`, `hit@3`, `desviacion`, `tiempo`).
-- **Pendientes / límites conocidos:**
-  - Las diferencias entre varias configuraciones de recuperación quedan dentro del margen de ruido/desviación bootstrap dado el tamaño del conjunto de desarrollo, por lo que conviene interpretar las mejoras con cautela.
-  - Quedan por cerrar la unificación definitiva de la ficha/backlog y la documentación complementaria indicada en la revisión docente.
+- **Qué hay:** comparación de 12 recuperadores (TF-IDF y BM25, con cambios de algoritmo, parámetros y tamaño de fragmento) más una fila de azar, sobre `data/corpus.csv` (425 fragmentos) y 13 preguntas de desarrollo. Métrica única Hit@3, desviación por bootstrap (200 remuestreos, semilla 42). Todo en `03_modelos.ipynb`, `registro.csv` (13 filas) y `metadatos.json`.
+- **Resultado:** candidato `TFIDF_palabras` (el baseline), desarrollo 0,692 ± 0,144; 11 de 12 modelos empatan con él dentro del ruido. En el reservado de la primera versión (10 directas con respuesta en el corpus), medido una vez: 0,400 (4/10). **No llega al 0,80 de la ficha.**
+- **Lo que no hay:** modelo de embeddings (no se pudo ejecutar), currículos canarios del BOC en el corpus, generación de texto ni medida de fidelidad (S16). Mi cuaderno anterior de la tabla de 21 centros se ha quitado: no era el asistente.
+- **Pendiente para S16:** medir la versión 2 del reservado (`set_evaluacion_reservado_v2.csv`, sin usar), mejorar los fallos por mezclar DAM, DAW y ASIR, añadir el BOC.
 
-## Autoevaluación por criterios (ajustada a lo verificado)
-- **Modelado y experimentación:** **3 / 4** — Se implementaron y compararon recuperadores (`TF-IDF`, `BM25`, variantes de parámetros y fragmentación) con `Hit@3` y bootstrap en `03_modelos.ipynb`, aunque persiste margen de mejora y sensibilidad al tamaño de muestra.
-- **Registro y trazabilidad (`registro.csv` y `metadatos.json`):** **3 / 4** — Se corrigió la estructura de `registro.csv` y se generó `metadatos.json` a partir del mejor resultado registrado; se revisó la coherencia entre ambos ficheros.
-- **Reproducibilidad y código (`src/recuperadores.py` y `README.md`):** **2 / 4** — Se creó `src/recuperadores.py` y se ejecutó el flujo en Colab, pero la reproducción completa depende de ejecutar las celdas en orden y actualizar los textos guía del `README.md`.
-- **Documentación y autocrítica:** **3 / 4** — Se señalan de forma explícita las limitaciones del experimento, la dispersión bootstrap y los puntos pendientes antes de avanzar en el proyecto.
+## Autoevaluación por criterios
+- **Modelado y experimentación:** **3 / 4** — comparación ordenada con regla de elección escrita antes; ningún modelo supera al baseline más que el ruido.
+- **Registro y trazabilidad (`registro.csv` y `metadatos.json`):** **3 / 4** — una sola métrica, 13 filas con sus parámetros y huella de datos; coinciden con `metadatos.json`.
+- **Reproducibilidad y código (`src/recuperadores.py`, README, `requirements.txt`):** **3 / 4** — se ejecuta de arriba abajo desde un clon; no probado en Windows ni con embeddings.
+- **Documentación y autocrítica:** **3 / 4** — `justificacion_candidato.md` recoge el resultado, los fallos y los límites (test de 10 preguntas, sin BOC).

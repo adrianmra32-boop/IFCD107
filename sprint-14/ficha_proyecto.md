@@ -33,7 +33,7 @@
 * **Métrica de negocio:** Reducir el tiempo de consulta a **menos de 2 minutos** (logrando un ahorro comprobable de al menos 15 minutos por consulta frente al punto de partida manual) y evitar errores de matrícula o convalidación.
 * **Métrica técnica y umbral de éxito:** *Faithfulness* (fidelidad al contexto sin alucinaciones) $\ge 0,85$ y *Hit Rate@3* (recuperación del fragmento correcto entre los 3 primeros) $\ge 0,80$ sobre el set reservado de evaluación.
 * **Baseline técnico previsto:** Búsqueda léxica simple por palabras clave (BM25 / TF-IDF) sin generación neuronal, devolviendo el fragmento más parecido.
-* **Partición y aislamiento de datos:** El corpus documental indexado (train/índice) se mantiene estrictamente separado del conjunto de evaluación. Se ha reservado un **set ciego de 45 preguntas** (`set_evaluacion_reservado.csv`, superando el mínimo de 40 exigido en el brief) que **no** se utiliza durante el diseño de prompts, ajuste de *chunking* ni selección de hiperparámetros, empleándose únicamente para la medición final.
+* **Partición y aislamiento de datos:** El corpus documental indexado (train/índice) se mantiene estrictamente separado del conjunto de evaluación. Se ha reservado un **set ciego de 48 preguntas** (`set_evaluacion_reservado.csv`, superando el mínimo de 40 exigido en el brief) que **no** se utiliza durante el diseño de prompts, ajuste de *chunking* ni selección de hiperparámetros, empleándose únicamente para la medición final.
   
 ## 6. Modelos previstos
 1. **Baseline:** Recuperador léxico BM25 + respuesta extractiva directa.
@@ -51,9 +51,9 @@
 
 ## 9. Backlog
 
-* **Historias principales:** (1) Descargar, deduplicar y limpiar PDFs oficiales D1 y D2 acotados a DAM, DAW y ASIR; (2) Crear pipeline de *chunking* y base vectorial; (3) Evaluar baseline frente a RAG usando el set reservado de 45 preguntas (`set_evaluacion_reservado.csv`); (4) Desplegar interfaz con citas verificables.
+* **Historias principales:** (1) Descargar, deduplicar y limpiar PDFs oficiales D1 y D2 acotados a DAM, DAW y ASIR; (2) Crear pipeline de *chunking* y base vectorial; (3) Evaluar baseline frente a RAG usando el set reservado de 48 preguntas (`set_evaluacion_reservado.csv`); (4) Desplegar interfaz con citas verificables.
 * **Objetivos medibles por sprint:**
-  * **Sprint 14:** Entregar ficha acotada al MVP, plan de datos con licencias verificadas y linaje sin duplicados, inventario de riesgos y set reservado de **45 preguntas de evaluación** aisladas del desarrollo.
+  * **Sprint 14:** Entregar ficha acotada al MVP, plan de datos con licencias verificadas y linaje sin duplicados, inventario de riesgos y set reservado de **48 preguntas de evaluación** aisladas del desarrollo.
   * **Sprint 15:** Implementar baseline BM25 y comparar al menos 3 configuraciones de RAG midiendo *Hit Rate@3* y *Faithfulness*.
   * **Sprint 16:** Ajustar el modelo ganador (*re-ranking* y control de alucinaciones) alcanzando el umbral de $\ge 0,85$ en fidelidad.
   * **Sprint 17:** Desplegar el demostrador funcional en Streamlit con citas a los PDFs oficiales y preparar la defensa final.

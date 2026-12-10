@@ -1,20 +1,6 @@
-
 # Sprint 15 · Entregable
 
-## Reto
-Evaluar distintos recuperadores de información sobre `corpus.csv` y `set_desarrollo.csv` (FP Informática en Canarias) usando **Hit@3** y **200 remuestreos bootstrap**, registrando los experimentos y guardando los metadatos del mejor candidato.
-
-## Qué se entrega
-- `03_modelos.ipynb`: cuaderno de experimentación, comparativa de recuperadores y generación de `metadatos.json`.
-- `registro.csv`: tabla de experimentos de recuperación con `modelo`, `parametros`, `hit@3`, `desviacion` y `tiempo`.
-- `metadatos.json`: resumen del recuperador mejor posicionado en `registro.csv`.
-- `src/recuperadores.py`: implementación de los recuperadores y funciones de evaluación.
-- `autoevaluacion_Adrian.md`: autoevaluación ajustada al estado real del sprint.
-
-## Quién hizo qué
-- **Adrian:** implementación en `src/recuperadores.py` y `03_modelos.ipynb`, ejecución de experimentos, limpieza de `registro.csv`, generación de `metadatos.json` y redacción de la autoevaluación.
-
-## Cómo reproducirlo
-1. Abre `03_modelos.ipynb` en Google Colab y asegúrate de tener disponibles `corpus.csv`, `set_desarrollo.csv` y `src/recuperadores.py`.
-2. Ejecuta las celdas en orden desde el inicio hasta la exportación de `registro.csv` y `metadatos.json`.
-3. Comprueba que `registro.csv` y `metadatos.json` coinciden y súbelos junto con `03_modelos.ipynb` y `src/recuperadores.py` a GitHub.
+- **Reto:** comparar recuperadores para el asistente de normativa de FP y elegir un candidato. Individual: Adrián.
+- **Qué se entrega:** `03_modelos.ipynb`, `registro.csv` (13 filas, 12 de modelos y una de azar), `modelo_candidato.joblib`, `metadatos.json`, `explicacion_modelo.png`, `justificacion_candidato.md`, `set_desarrollo.csv`, `autoevaluación_Adrian.md`. El corpus está en `../data/corpus.csv` y el set reservado de la primera versión en `../sprint-14/` (medido una vez) y la versión 2 en `set_evaluacion_reservado_v2.csv` (sin usar, para S16).
+- **Cómo reproducirlo:** desde la raíz, `pip install -r requirements.txt` y `jupyter nbconvert --to notebook --execute --inplace sprint-15/03_modelos.ipynb`.
+- **Métrica única:** Hit@3. Candidato: `TFIDF_palabras`; desarrollo 0,692 ± 0,144; test (una vez) 0,400 (4/10).

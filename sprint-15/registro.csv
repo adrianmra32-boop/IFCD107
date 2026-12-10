@@ -1,13 +1,14 @@
-modelo,parametros,hit@3,desviacion,tiempo
-TF-IDF,"ngram_range=(1, 1), analyzer=word, campo=contenido_texto",0.3,0.1398,0.1709
-TF-IDF,"ngram_range=(1, 2), analyzer=word, campo=contenido_texto",0.3,0.1398,0.3418
-TF-IDF,"ngram_range=(1, 2), analyzer=word, campo=titulo+contenido",0.3,0.1398,0.3944
-TF-IDF,"ngram_range=(3, 5), analyzer=char_wb, campo=contenido_texto",0.4,0.155,0.937
-BM25,"k1=1.2, b=0.75, campo=contenido_texto",0.3,0.1398,0.0769
-BM25,"k1=1.5, b=0.75, campo=contenido_texto",0.3,0.1398,0.0766
-BM25,"k1=2.0, b=0.75, campo=contenido_texto",0.3,0.1398,0.0765
-BM25,"k1=1.5, b=0.5, campo=contenido_texto",0.4,0.155,0.0788
-BM25,"k1=1.5, b=0.9, campo=contenido_texto",0.3,0.1398,0.0773
-BM25,"k1=1.5, b=0.75, campo=titulo+contenido",0.4,0.1455,0.0807
-BM25_Chunks,"k1=1.5, b=0.75, max_chars=400, solapamiento=50",0.3,0.1398,0.1271
-BM25_Chunks,"k1=1.5, b=0.75, max_chars=1200, solapamiento=150",0.4,0.155,0.0974
+id,fecha,responsable,modelo,hiperparametros,datos_hash,semilla,metrica,valor_cv,desv_cv,tiempo_s,notas
+1,2026-12-05 11:18,referencia,TFIDF_palabras,"{""ngram"": [1, 1]}",dc5db412,42,Hit@3,0.6923,0.1436,0.04,baseline S14
+2,2026-12-05 11:18,referencia,TFIDF_1_2,"{""ngram"": [1, 2]}",dc5db412,42,Hit@3,0.6154,0.1501,0.07,
+3,2026-12-05 11:18,referencia,TFIDF_sublineal,"{""ngram"": [1, 1], ""strip_accents"": ""unicode"", ""sublinear_tf"": true}",dc5db412,42,Hit@3,0.6154,0.146,0.05,
+4,2026-12-05 11:18,referencia,TFIDF_caracteres,"{""analyzer"": ""char_wb"", ""ngram"": [3, 5]}",dc5db412,42,Hit@3,0.6154,0.146,0.33,
+5,2026-12-05 11:18,referencia,BM25,"{""b"": 0.75, ""k1"": 1.5}",dc5db412,42,Hit@3,0.6154,0.146,0.12,
+6,2026-12-05 11:18,referencia,Azar_top3,"{""semilla"": 42}",dc5db412,42,Hit@3,0.0769,0.0763,0.0,referencia: 3 fragmentos al azar
+7,2026-12-05 11:18,referencia,BM25,"{""b"": 0.75, ""k1"": 1.2}",dc5db412,42,Hit@3,0.6154,0.146,0.13,cambia k1
+8,2026-12-05 11:18,referencia,BM25,"{""b"": 0.75, ""k1"": 2.0}",dc5db412,42,Hit@3,0.6154,0.146,0.14,cambia k1
+9,2026-12-05 11:18,referencia,BM25,"{""b"": 0.5, ""k1"": 1.5}",dc5db412,42,Hit@3,0.6923,0.1436,0.13,cambia b
+10,2026-12-05 11:18,referencia,BM25,"{""b"": 1.0, ""k1"": 1.5}",dc5db412,42,Hit@3,0.6154,0.146,0.13,cambia b
+11,2026-12-05 11:18,referencia,TFIDF_palabras,"{""max_chars"": 500, ""ngram"": [1, 1]}",dc5db412,42,Hit@3,0.5385,0.1409,0.04,cambia el tamaño de fragmento
+12,2026-12-05 11:18,referencia,TFIDF_palabras,"{""max_chars"": 1000, ""ngram"": [1, 1]}",dc5db412,42,Hit@3,0.6154,0.146,0.04,cambia el tamaño de fragmento
+13,2026-12-05 11:18,referencia,TFIDF_palabras,"{""max_chars"": 3000, ""ngram"": [1, 1]}",dc5db412,42,Hit@3,0.6154,0.146,0.04,cambia el tamaño de fragmento

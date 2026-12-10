@@ -4,3 +4,4 @@ __pycache__/
 *.key
 *.pem
 .DS_Store
+data/pdf/
