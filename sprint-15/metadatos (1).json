@@ -1,0 +1,13 @@
+{
+  "modelo": "BM25",
+  "parametros": "k1=1.5, b=0.75, campo=titulo+contenido",
+  "entrenado": "2026-12-10",
+  "semilla": 42,
+  "n_remuestreos": 200,
+  "metrica": "Hit@3",
+  "valor_validacion": 0.4,
+  "desviacion": 0.1455,
+  "tiempo_s": 0.0807,
+  "corpus": "corpus.csv",
+  "set_desarrollo": "set_desarrollo.csv"
+}
