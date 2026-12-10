@@ -1,0 +1,13 @@
+modelo,parametros,hit@3,desviacion,tiempo
+TF-IDF,"ngram_range=(1, 1), analyzer=word, campo=contenido_texto",0.3,0.1398,0.1709
+TF-IDF,"ngram_range=(1, 2), analyzer=word, campo=contenido_texto",0.3,0.1398,0.3418
+TF-IDF,"ngram_range=(1, 2), analyzer=word, campo=titulo+contenido",0.3,0.1398,0.3944
+TF-IDF,"ngram_range=(3, 5), analyzer=char_wb, campo=contenido_texto",0.4,0.155,0.937
+BM25,"k1=1.2, b=0.75, campo=contenido_texto",0.3,0.1398,0.0769
+BM25,"k1=1.5, b=0.75, campo=contenido_texto",0.3,0.1398,0.0766
+BM25,"k1=2.0, b=0.75, campo=contenido_texto",0.3,0.1398,0.0765
+BM25,"k1=1.5, b=0.5, campo=contenido_texto",0.4,0.155,0.0788
+BM25,"k1=1.5, b=0.9, campo=contenido_texto",0.3,0.1398,0.0773
+BM25,"k1=1.5, b=0.75, campo=titulo+contenido",0.4,0.1455,0.0807
+BM25_Chunks,"k1=1.5, b=0.75, max_chars=400, solapamiento=50",0.3,0.1398,0.1271
+BM25_Chunks,"k1=1.5, b=0.75, max_chars=1200, solapamiento=150",0.4,0.155,0.0974
