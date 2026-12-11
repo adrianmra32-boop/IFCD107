@@ -1,3 +1,12 @@
-# Añade aquí las bibliotecas que uses, una por línea. Ejemplo:
-# pandas
-# scikit-learn
+# Versiones con las que se ejecutó la referencia (Python 3.13). Instalar con: pip install -r requirements.txt
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.11.2
+joblib==1.6.0
+pdfplumber==0.11.11
+# Para ejecutar los cuadernos desde la terminal (jupyter nbconvert --execute) o abrirlos en Jupyter
+ipykernel
+nbconvert
+# Opcional (tanda D de S15, embeddings; necesita descargar ≈120 MB de pesos de Hugging Face):
+# sentence-transformers

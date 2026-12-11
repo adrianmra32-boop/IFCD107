@@ -51,27 +51,17 @@ FUENTES = [
         "url": "https://www.boe.es/boe/dias/2009/11/18/pdfs/BOE-A-2009-18355.pdf",
         "licencia": "Reutilización autorizada (Aviso legal BOE)",
     },
-    # 4. Currículo de DAM en Canarias - BOC 
-    {
-        "id": "BOC_DAM",
-        "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2012-214-5397.pdf",
-        "licencia": "Aviso legal Gobierno de Canarias",
-    },
-    # 5. Currículo de DAW en Canarias - BOC
-    {
-        "id": "BOC_DAW",
-        "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2012-215-5437.pdf",
-        "licencia": "Aviso legal Gobierno de Canarias",
-    },
-    # 6. Currículo de ASIR en Canarias - BOC
-    {
-        "id": "BOC_ASIR",
-        "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2012-216-5471.pdf",
-        "licencia": "Aviso legal Gobierno de Canarias",
-    },
+    # Los currículos canarios (BOC) NO están: las URL que había apuntaban a otras disposiciones del mismo
+    # número del BOC (menores, tributos, Academias de Canarias), no a DAM, DAW ni ASIR. Ver LEEME_REFERENCIA.md.
+    # Adrián propuso el 10/12 estas tres URL (sede.gobiernodecanarias.org, PDF); NO se han podido comprobar
+    # (acceso bloqueado desde el entorno de revisión). Si al abrirlas son de verdad los currículos de DAM, DAW y ASIR,
+    # añádelas arriba como fuentes BOC_DAM, BOC_DAW, BOC_ASIR, vuelve a ejecutar y pega la HUELLA nueva:
+    #   https://sede.gobiernodecanarias.org/boc/boc-a-2012-214-5397.pdf
+    #   https://sede.gobiernodecanarias.org/boc/boc-a-2012-215-5437.pdf
+    #   https://sede.gobiernodecanarias.org/boc/boc-a-2012-216-5471.pdf
 ]
 
-HUELLA = ""  # SHA-256 de data/corpus.csv. Se rellena tras la primera ejecución correcta.
+HUELLA = "dc5db412b84c4a7aff8e9bc86935490f57fdd73bfdb1857dd52fe5c4dfe37bc0"  # SHA-256 de data/corpus.csv (3 Reales Decretos del BOE, 425 fragmentos)
 
 RAIZ = Path(__file__).resolve().parent.parent          # raíz del repositorio
 PDFS = RAIZ / "data" / "pdf"                            # PDFs descargados (en .gitignore)
@@ -144,8 +134,9 @@ def trocear(lineas, doc_id):
             actual = f"{actual} {frase}".strip()
         if actual:
             partes.append(actual)
-       if len(partes) >= 2 and len(partes[-1]) < MIN_CHARS:
-    partes[-2] += " " + partes.pop()
+        if len(partes) >= 2 and len(partes[-1]) < MIN_CHARS:
+            ultima = partes.pop()
+            partes[-1] += " " + ultima
         for i, parte in enumerate(partes, 1):
             etiqueta = f"{doc_id} · {titulo}" + (f" (parte {i})" if len(partes) > 1 else "")
             fragmentos.append((etiqueta, parte))

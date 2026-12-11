@@ -1,13 +1,28 @@
 {
-  "modelo": "BM25",
-  "parametros": "k1=1.5, b=0.75, campo=titulo+contenido",
-  "entrenado": "2026-12-10",
+  "modelo": "TFIDF_palabras",
+  "hiperparametros": {
+    "ngram": [
+      1,
+      1
+    ]
+  },
+  "entrenado": "2026-12-05",
   "semilla": 42,
-  "n_remuestreos": 200,
+  "datos_hash": "dc5db412",
   "metrica": "Hit@3",
-  "valor_validacion": 0.4,
-  "desviacion": 0.1455,
-  "tiempo_s": 0.0807,
-  "corpus": "corpus.csv",
-  "set_desarrollo": "set_desarrollo.csv"
+  "valor_validacion": 0.692,
+  "desv_validacion": 0.144,
+  "n_validacion": 13,
+  "valor_test": 0.4,
+  "n_test": 10,
+  "test_medido_veces": 1,
+  "referencia_azar_validacion": 0.077,
+  "umbral_ficha": 0.8,
+  "responsable": "referencia",
+  "versiones": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  }
 }
