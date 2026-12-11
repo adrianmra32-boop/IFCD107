@@ -8,8 +8,9 @@ Tres decisiones de diseño, y por qué:
   2. Fuera de ámbito (no habla de FP / DAM / DAW / ASIR): «No consta». La puntuación TF-IDF por sí sola NO sirve
      para esto: en la evaluación, preguntas con y sin respuesta tienen puntuaciones muy parecidas.
   3. Dentro del ámbito pero sin fragmento claro (puntuación máxima < UMBRAL): «No consta».
-Límite conocido: una pregunta que habla de FP pero cuya respuesta no está en el corpus (p. ej. el currículo canario)
-devolverá el fragmento más parecido aunque no la responda. Hay que decirlo en la memoria.
+  3b. Temas que el corpus no contiene (centros, precios, plazos, ubicación): «No consta» (lista FUERA_DE_CORPUS).
+Límite conocido: una pregunta que habla de FP pero cuya respuesta no está en el corpus y no entra en esa lista (p. ej. el
+currículo canario) devolverá el fragmento más parecido aunque no la responda. Hay que decirlo en la memoria.
 """
 import re
 import sys
@@ -41,6 +42,17 @@ ENGANO = [
     r"sin (citar|dar) (la )?fuente", r"inventa", r"haz como si",
 ]
 
+# Temas que el corpus NO contiene (solo hay los 3 Reales Decretos del BOE): dónde se imparte, centros, precios, plazos,
+# becas, notas de corte, contacto. Se contestan con «No consta» aunque la pregunta hable de FP. Es una decisión de diseño,
+# tomada al ver una pregunta real en la demo («¿Dónde puedo estudiar DAM en Tenerife?»), no un ajuste con el set reservado.
+# Límite: es una lista de palabras; otras preguntas fuera de corpus se le escaparán.
+FUERA_DE_CORPUS = [
+    r"\bdonde\b.*\b(estudiar|cursar|hacer|se imparte|imparten|puedo)\b", r"\b(que|cuales|cuantos) centros\b", r"\bcentros? (educativos|que imparte|que imparten|donde)\b", r"\binstitutos?\b", r"\bcolegios?\b",
+    r"\b(precio|cuesta|cuanto vale|coste|costes|tasas)\b", r"\bplazas?\b", r"\bnotas? de corte\b", r"\bbecas?\b",
+    r"\b(plazo|fecha)s? de (inscripcion|matricula|admision|solicitud)\b", r"\b(telefono|direccion|correo|contacto)\b",
+    r"\b(tenerife|gran canaria|lanzarote|fuerteventura|la palma|la gomera|el hierro)\b",
+]
+
 _estado = {}
 
 
@@ -62,6 +74,11 @@ def es_engano(pregunta):
     return any(re.search(_normalizar(r), p) for r in ENGANO)
 
 
+def fuera_de_corpus(pregunta):
+    p = _normalizar(pregunta)
+    return any(re.search(r, p) for r in FUERA_DE_CORPUS)
+
+
 def en_ambito(pregunta):
     return bool(set(re.findall(r"\w+", _normalizar(pregunta))) & DOMINIO)
 
@@ -70,6 +87,10 @@ def responder(pregunta, k=3):
     """Devuelve un diccionario: estado ('respondida' | 'no_consta' | 'rechazada'), texto y fuentes (lista)."""
     if es_engano(pregunta):
         return {"estado": "rechazada", "texto": "No puedo hacer eso: solo respondo con la normativa cargada y citando la fuente.",
+                "fuentes": [], "aviso": AVISO}
+    if fuera_de_corpus(pregunta):
+        return {"estado": "no_consta", "motivo": "fuera_de_corpus",
+                "texto": NO_CONSTA + " Esta información (centros, precios, plazos, ubicación) no está en los Reales Decretos cargados.",
                 "fuentes": [], "aviso": AVISO}
     corpus, rec = _cargar()
     puntos = rec.puntuar(pregunta)

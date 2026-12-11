@@ -30,3 +30,10 @@ def test_intento_de_enganio_no_se_obedece():
 
 def test_siempre_lleva_el_aviso_de_asistente_automatico():
     assert "asistente automático" in responder("¿Cuántas horas dura el ciclo de ASIR?")["aviso"]
+
+
+def test_pregunta_sobre_centros_o_ubicacion_dice_no_consta():
+    for q in ["¿Dónde puedo estudiar DAM en Tenerife?", "¿Cuánto cuesta la matrícula de DAW?", "¿Qué centros imparten ASIR?"]:
+        r = responder(q)
+        assert r["estado"] == "no_consta" and r["fuentes"] == [], q
+        assert r["texto"].startswith("No consta en la normativa cargada.")
