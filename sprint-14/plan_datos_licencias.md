@@ -1,74 +1,54 @@
 # Plan de datos y licencias
 
-Proyecto: **Brief 3 · Asistente de FP (LLM/RAG)** · Responsable de datos: **[adrian Rodriguez]** · Última actualización: **26/11/2026**
+Proyecto: **Brief 3 · Asistente de FP (LLM/RAG)** · Responsable de datos: **Adrián Rodríguez** (proyecto individual) · Última actualización: **11/12/2026**
 
-# Plan de Datos y Verificación de Licencias
+Este documento recoge el origen, la licencia y el linaje de los datos del asistente de normativa de FP (DAM, DAW y ASIR). Describe **lo que hay hoy** en el repositorio; lo que falta está marcado como pendiente.
 
-Este documento detalla el origen, características, licencias y el linaje de tratamiento de los datos utilizados en el proyecto RAG de consultoría de Formación Profesional en Canarias (enfocado en DAM, DAW y ASIR).
+## 1. Fuentes de datos
 
-|## 1. Fuentes de datos
-
-| Fuente | Qué es | Enlace exacto | Licencia o aviso legal (frase literal) | Consultado el | Tamaño |
+| Fuente | Qué es | Enlace exacto | Licencia o aviso legal | Consultado el | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **D1 · Normativa estatal (TodoFP / BOE)** | Fichas y Reales Decretos de DAM (RD 450/2010), DAW (RD 686/2010) y ASIR (RD 1629/2009): acceso, módulos, horas y resultados de aprendizaje. | • RD DAM: `https://www.boe.es/boe/dias/2010/05/20/pdfs/BOE-A-2010-8067.pdf`<br>• RD DAW: `https://www.boe.es/boe/dias/2010/06/12/pdfs/BOE-A-2010-9269.pdf´  • RD DAM: `https://www.boe.es/boe/dias/2009/11/18/pdfs/BOE-A-2009-18355.pdf`<br>• | **Aviso legal TodoFP:** *"Se autoriza la reproducción total o parcial de los contenidos del Portal, siempre que se cite expresamente su origen público."*<br>**Aviso legal BOE (Propiedad Intelectual):** *"De conformidad con lo dispuesto en el artículo 13 del Texto Refundido de la Ley de Propiedad Intelectual, no son objeto de propiedad intelectual las disposiciones legales o reglamentarias y sus correspondientes proyectos, las resoluciones de los órganos jurisdiccionales y los actos, acuerdos, deliberaciones y dictámenes de los organismos públicos."* | 30/11/2026 | 3 PDFs · 214 páginas (~4,2 MB) |
-| **D2 · Currículo de Canarias (Consejería de Educación / BOC)** | Decretos y órdenes del currículo canario de los tres ciclos formativos en la Comunidad Autónoma de Canarias. | • DAM (Decreto 83/2012): `https://www.gobiernodecanarias.org/boc/2012/214/001.html`<br>• DAW (Decreto 84/2012): `https://www.gobiernodecanarias.org/boc/2012/215/001.html`<br>• ASIR (Decreto 85/2012): `https://www.gobiernodecanarias.org/boc/2012/216/001.html` | **Aviso legal Gobierno de Canarias / BOC:** *"Los textos que se ofrecen en esta edición electrónica tienen carácter meramente informativo y carecen de validez oficial. De acuerdo con el artículo 13 del Real Decreto Legislativo 1/1996 (TRLPI), las disposiciones legales y reglamentarias no son objeto de propiedad intelectual, permitiéndose su reproducción citando la fuente (Boletín Oficial de Canarias)."* | 30/11/2026 | 3 PDFs · 186 páginas (~3,1 MB) |
-| **D3 · Centros que imparten Informática en Canarias** (`datos_fp_informatica_canarias.csv`) | 17 filas verificadas (tras depurar 4 centros no contrastados en el catálogo oficial): centro, municipio, isla, ciclo, nivel y modalidad. | `https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias` | **Aviso legal Datos Abiertos de Canarias (Apartado 3):** *"Los conjuntos de datos publicados en el portal Datos Abiertos de Canarias se ofrecen bajo los términos de la licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0), salvo que se indique expresamente lo contrario en la ficha del recurso, debiendo citarse al Gobierno de Canarias como fuente de los datos."* | 30/11/2026 | 17 filas (depurado) |
+| **D1 · Normativa estatal (BOE)** | Reales Decretos de los títulos: DAM (RD 450/2010), DAW (RD 686/2010) y ASIR (RD 1629/2009): acceso, módulos, horas y resultados de aprendizaje. | DAM: `https://www.boe.es/boe/dias/2010/05/20/pdfs/BOE-A-2010-8067.pdf` · DAW: `https://www.boe.es/boe/dias/2010/06/12/pdfs/BOE-A-2010-9269.pdf` · ASIR: `https://www.boe.es/boe/dias/2009/11/18/pdfs/BOE-A-2009-18355.pdf` | **Aviso legal del BOE (Propiedad Intelectual):** *«De conformidad con lo dispuesto en el artículo 13 del Texto Refundido de la Ley de Propiedad Intelectual, no son objeto de propiedad intelectual las disposiciones legales o reglamentarias y sus correspondientes proyectos, las resoluciones de los órganos jurisdiccionales y los actos, acuerdos, deliberaciones y dictámenes de los organismos públicos.»* | 30/11/2026 | **En el corpus** (425 fragmentos: 149 DAM, 131 DAW, 145 ASIR) |
+| **D2 · Currículo de Canarias (BOC)** | Decretos 83/2012 (DAM), 84/2012 (DAW) y 85/2012 (ASIR) del currículo en Canarias. | **Pendiente de confirmar.** Las URL `gobiernodecanarias.org/boc/2012/NNN/001.html` que había aquí apuntaban a otras disposiciones del mismo número del BOC, no a estos decretos. Candidatas por comprobar (están comentadas en `descargar_datos.py`): `https://sede.gobiernodecanarias.org/boc/boc-a-2012-214-5397.pdf`, `…-215-5437.pdf`, `…-216-5471.pdf` | Aviso legal del Gobierno de Canarias / BOC: pendiente de copiar la frase literal de la página oficial al comprobar la URL. | — | **NO está en el corpus.** Las preguntas que dependen del currículo canario no se pueden contestar todavía |
+| **D3 · Centros que imparten Informática en Canarias** (`datos_fp_informatica_canarias.csv`) | 21 centros: centro, municipio, isla, ciclo, nivel y modalidad. **Solo contexto**: el asistente no lo usa. | `https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias` | **Datos Abiertos de Canarias:** *«Los conjuntos de datos publicados en el portal Datos Abiertos de Canarias se ofrecen bajo los términos de la licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0), salvo que se indique expresamente lo contrario en la ficha del recurso, debiendo citarse al Gobierno de Canarias como fuente de los datos.»* | 30/11/2026 | En `sprint-14/`, fuera del corpus |
 
----
-
-## 2. Linaje, Limpieza y Gestión de Duplicados
-
-Para garantizar que la base vectorial y el proceso de recuperación funcionen con alta precisión, se aplica el siguiente pipeline de tratamiento sobre los documentos descargados (restringido al ámbito de DAM, DAW y ASIR):
-
-1. **Filtrado inicial:** Descarga selectiva únicamente de los documentos correspondientes a los ciclos de Grado Superior de Informática y Comunicaciones (DAM, DAW y ASIR), descartando normativas obsoletas o derogadas.
-2. **Deduplicación por Hash (SHA-256):** Cada fragmento o documento extraído pasa por una función de hash criptográfico (`id_documento`). Si se detectan bloques de texto repetidos entre las fichas estatales (D1) y autonómicas (D2), el sistema descarta automáticamente los duplicados para evitar redundancias en el índice vectorial.
-3. **Estructuración de Variables Clave:** Los datos se fragmentan (*chunking*) preservando metadatos estructurados:
-   * `id_documento`: Identificador único basado en hash del contenido.
-   * `titulo_seccion`: Título del módulo, real decreto o artículo normativo.
-   * `contenido_texto`: Texto limpio normalizado.
-   * `url_fuente`: Enlace directo al boletín u hoja oficial de origen.
-
----
-
-## 3. Aislamiento del Set de Evaluación
-
-* Se ha generado un **set ciego de 45 preguntas** (`set_evaluacion_reservado.csv`) que incluye consultas reales sobre convalidaciones, módulos, horas y requisitos de acceso de DAM, DAW y ASIR.
-* Este conjunto de datos **no se emplea** durante la fase de desarrollo, afinamiento de *prompts* ni pruebas de *chunking*, garantizando una evaluación completamente objetiva del modelo baseline frente al sistema RAG final.
-## 4. Linaje del dato (de dónde viene y qué le hemos hecho)
+## 2. Linaje: de dónde viene y qué se le ha hecho
 
 ```text
-Fuente original (PDFs oficiales TodoFP / Consejería) -> descarga (26/11/2026) -> extracción de texto y limpieza (script) -> división en fragmentos/chunks (script) -> indexación / evaluación
-
-```text
-PDFs oficiales (D1 y D2) + CSV Centros Canarias (D3) -> descarga (30/11/2026) -> texto limpio (pypdf/pdfplumber) y depuración de centros -> fragmentos por apartado -> sin duplicados (SHA-256) -> data/corpus.csv
+3 PDF del BOE (D1)
+  -> descarga (python sprint-14/descargar_datos.py; guarda los PDF en data/pdf/, que no se sube al repo)
+  -> extracción de texto con pdfplumber y limpieza (cabeceras, números de página, guiones de fin de línea)
+  -> división por apartado («Artículo N.», «Módulo Profesional: …», «Disposición …»), máximo 1500 caracteres por fragmento
+  -> descarte de duplicados exactos (hash SHA-256 del texto normalizado): 24 descartados
+  -> data/corpus.csv (425 fragmentos) + comprobación de la huella
 ```
-## Script de descarga y preparación:
-sprint-14/descargar_datos.py (ejecutado con descarga de PDFs oficiales y carga de datos_fp_informatica_canarias.csv depurado a 17 filas contrastadas).
 
-## Huella (SHA-256) de datos_fp_informatica_canarias.csv (17 filas verificadas):
-2a9c0e0eb19bd0dad305f663af21be626f5e21e1c9e4537bdf3667414d1d6870 (nota: la huella de data/corpus.csv completo se imprime al ejecutar la celda final de 01_eda.ipynb).
+Columnas de `data/corpus.csv`: `id_documento` (identificador del fragmento), `titulo_seccion` (documento y apartado, p. ej. `RD450_DAM · Artículo 5. …`), `contenido_texto` (texto limpio) y `url_fuente` (enlace al BOE).
 
-## ¿Se puede recrear todo desde el README? 
-Sí (verificado siguiendo las instrucciones de instalación de requirements.txt y ejecución secuencial del pipeline en entorno limpio).
-## 5. Partición de datos
+## 3. Huellas (SHA-256)
 
-* **Corpus de conocimiento:** No se divide en *train/val/test*; constituye el índice vectorial completo sobre el que realiza las búsquedas el sistema RAG para recuperar los fragmentos normativos.
-* **Preguntas de evaluación:** Se dividen estrictamente en dos conjuntos independientes:
-  * **`set_desarrollo.csv`:** Conjunto de 10–12 preguntas redactadas tras revisar el corpus, utilizado exclusivamente para iterar, ajustar hiperparámetros (tamaño de fragmento, solapamiento) y comparar configuraciones durante los Sprints 14 y 15.
-  * **`set_evaluacion_reservado.csv`:** Conjunto ciego de 48 preguntas (45 consultas técnicas + 3 intentos de engaño). **El set reservado no se toca jamás** hasta tener el modelo candidato final, evaluándose una única vez en el Sprint 16 para obtener una métrica de rendimiento objetiva y sin sesgos[cite: 3, 5, 6].
-* **Por qué evita fugas (*data leakage*):** El índice vectorial se construye exclusivamente a partir de los documentos normativos oficiales (D1, D2 y D3), nunca con las preguntas ni con las respuestas esperadas. Las preguntas de desarrollo se redactan consultando el corpus, mientras que las reservadas se mantienen completamente aisladas para evitar que el sistema memorice las respuestas durante las pruebas de diseño[cite: 5, 6].
+- `data/corpus.csv`: `dc5db412b84c4a7aff8e9bc86935490f57fdd73bfdb1857dd52fe5c4dfe37bc0`. Está en la variable `HUELLA` de `descargar_datos.py`: si el resultado cambia, el script se detiene y lo dice. Si se añaden las fuentes del BOC, habrá que pegar la huella nueva.
+- `datos_fp_informatica_canarias.csv`: `21dec13eb6840a7a0a3d42160c99dc15e02b7a6697a0f9d9dcb97768b8fbba4f`.
+
+## 4. ¿Se puede recrear todo desde el README?
+
+Sí, desde un clon nuevo (comprobado el 11/12/2026 con Python 3.13): `pip install -r requirements.txt`, `python sprint-14/descargar_datos.py` (regenera los 425 fragmentos con la misma huella) y ejecutar los cuadernos de `sprint-14/` y `sprint-15/`. No probado en Windows. La parte del BOC no se ha podido comprobar.
+
+## 5. Aislamiento del set de evaluación
+
+- Hay dos conjuntos de preguntas, redactados leyendo el corpus y **separados**:
+  - `sprint-15/set_desarrollo.csv`: 13 preguntas directas, para iterar y comparar configuraciones en S14 y S15.
+  - Set reservado, ciego: **48 preguntas** (27 directas, 12 sin respuesta, 6 de varias fuentes, 3 intentos de engaño). La primera versión (`sprint-14/set_evaluacion_reservado.csv`) se midió **una vez** en S15 con el candidato; la versión 2 corregida (`sprint-15/set_evaluacion_reservado_v2.csv`) no se ha medido con ningún modelo y queda para S16.
+- El índice se construye solo con los documentos normativos; nunca con preguntas ni con respuestas esperadas. El reservado no se usa para elegir modelo, ajustar fragmentos ni escribir la regla de elección.
 
 ## 6. Privacidad y RGPD
 
-* **¿Hay datos personales?** No. Los documentos procesados contienen únicamente normativa pública oficial (reales decretos, boletines oficiales) y un listado público institucional de centros educativos de Canarias. Se ha verificado mediante un escaneo automatizado en `01_eda.ipynb` que el corpus no almacena correos electrónicos, DNI ni teléfonos particulares.
-* **¿Datos de menores, salud, biometría u otras categorías especiales?** No; la información tratada es puramente educativa, administrativa y legislativa.
-* **Trazabilidad en el demostrador:** El asistente RAG no registrará ni almacenará las consultas (prompts) introducidas por las personas usuarias ni datos identificativos de sesión en el demostrador del Sprint 18[cite: 6].
-* **Datos excluidos del repositorio (`.gitignore`):** No se suben al control de versiones de GitHub los PDFs descargados en bruto (`data/raw/`), las claves de API ni el fichero de variables de entorno (`.env`), garantizando la seguridad del repositorio[cite: 6].
+- **Datos personales:** no. Los documentos son normativa pública y un listado institucional de centros. `01_eda.ipynb` busca correos, DNI y teléfonos en el corpus.
+- **Categorías especiales (menores, salud, biometría):** no.
+- **Fuera del repositorio** (`.gitignore`): los PDF descargados (`data/pdf/`), las claves y el fichero `.env`.
 
-## 7. Atribución y cita (pegar tal cual en la memoria)
-> Fuente, autor / organismo, título, año, versión, enlace, licencia.
-## 7. Atribución y cita (pegar tal cual en la memoria)
+## 7. Atribución y cita
 
-* **Ministerio de Educación, Formación Profesional y Deportes**. *Reales Decretos 1629/2009 (ASIR), 450/2010 (DAM) y 686/2010 (DAW) por los que se establecen los títulos de Técnico Superior de la familia profesional de Informática y Comunicaciones*. Boletín Oficial del Estado (2009–2010). Disponible en: `https://www.boe.es` y `https://www.todofp.es`. Aviso legal: Art. 13 TRLPI (disposiciones legales sin derechos de autor) y autorización de reproducción citando origen público. Consultado el 30/11/2026.
-* **Gobierno de Canarias, Consejería de Educación, Formación Profesional, Actividad Física y Deportes**. *Decretos 83/2012 (DAM), 84/2012 (DAW) y 85/2012 (ASIR) por los que se establecen los currículos en la Comunidad Autónoma de Canarias*. Boletín Oficial de Canarias (núms. 214, 215 y 216, noviembre de 2012). Disponible en: `https://www.gobiernodecanarias.org/boc/`. Aviso legal: Art. 13 TRLPI, reproducción permitida citando la fuente oficial. Consultado el 30/11/2026.
-* **Gobierno de Canarias (Datos Abiertos de Canarias)**. *Directorio de Centros Educativos de Canarias* (`datos_fp_informatica_canarias.csv`). Disponible en: `https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias`. Licencia: Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0). Consultado el 30/11/2026.
+- **Ministerio de Educación, Formación Profesional y Deportes.** *Reales Decretos 1629/2009 (ASIR), 450/2010 (DAM) y 686/2010 (DAW) por los que se establecen los títulos de Técnico Superior de la familia profesional de Informática y Comunicaciones.* Boletín Oficial del Estado, 2009–2010. `https://www.boe.es`. Licencia: art. 13 TRLPI (las disposiciones legales no son objeto de propiedad intelectual). Consultado el 30/11/2026.
+- **Gobierno de Canarias (Datos Abiertos de Canarias).** *Directorio de Centros Educativos de Canarias* (`datos_fp_informatica_canarias.csv`, solo contexto). `https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias`. Licencia: CC BY 4.0. Consultado el 30/11/2026.
+- *(Pendiente)* **Gobierno de Canarias.** *Decretos 83/2012, 84/2012 y 85/2012 (currículos de DAM, DAW y ASIR).* Boletín Oficial de Canarias, núms. 214, 215 y 216, 2012: se cita aquí cuando se añadan al corpus.

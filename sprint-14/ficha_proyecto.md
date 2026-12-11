@@ -25,7 +25,7 @@
 | Fuente | Enlace | Licencia | Tamaño | Variables clave | Tratamiento / Linaje |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **D1 · Catálogo TodoFP (MEFPD)** | `https://www.todofp.es` | Aviso legal MEFPD (Reutilización de información del sector público, Ley 37/2007) | ~2–5 MB / ficha PDF | `id_documento`, `titulo_seccion`, `contenido_texto`, `url_fuente` | Extracción de fichas estatales de DAM, DAW y ASIR; deduplicación por hash SHA-256 para evitar registros repetidos. |
-| **D2 · Currículos FP Canarias** | `https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/` | Aviso legal Gobierno de Canarias (Reutilización permitida citando la fuente oficial; verificada sin restricciones CC BY 4.0) | ~1–4 MB / decreto PDF | `id_documento`, `titulo_seccion`, `contenido_texto`, `url_fuente` | Filtrado exclusivo de decretos autonómicos de DAM, DAW y ASIR; limpieza de versiones derogadas y cruce de `id_documento` para eliminar duplicados en el linaje. |
+| **D2 · Currículos FP Canarias** | `https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/` | Aviso legal Gobierno de Canarias (Reutilización permitida citando la fuente oficial; verificada sin restricciones CC BY 4.0) | ~1–4 MB / decreto PDF | `id_documento`, `titulo_seccion`, `contenido_texto`, `url_fuente` | Filtrado exclusivo de decretos autonómicos de DAM, DAW y ASIR; limpieza de versiones derogadas y cruce de `id_documento` para eliminar duplicados en el linaje. **Estado a 11/12/2026: pendiente; no está en el corpus** (las URL anteriores eran de otras disposiciones; ver `plan_datos_licencias.md`). El corpus actual son los 3 Reales Decretos del BOE (425 fragmentos). |
 
 ## 5. Métrica y baseline
 
@@ -33,7 +33,7 @@
 * **Métrica de negocio:** Reducir el tiempo de consulta a **menos de 2 minutos** (logrando un ahorro comprobable de al menos 15 minutos por consulta frente al punto de partida manual) y evitar errores de matrícula o convalidación.
 * **Métrica técnica y umbral de éxito:** *Faithfulness* (fidelidad al contexto sin alucinaciones) $\ge 0,85$ y *Hit Rate@3* (recuperación del fragmento correcto entre los 3 primeros) $\ge 0,80$ sobre el set reservado de evaluación.
 * **Baseline técnico previsto:** Búsqueda léxica simple por palabras clave (BM25 / TF-IDF) sin generación neuronal, devolviendo el fragmento más parecido.
-* **Partición y aislamiento de datos:** El corpus documental indexado (train/índice) se mantiene estrictamente separado del conjunto de evaluación. Se ha reservado un **set ciego de 48 preguntas** (`set_evaluacion_reservado.csv`, superando el mínimo de 40 exigido en el brief) que **no** se utiliza durante el diseño de prompts, ajuste de *chunking* ni selección de hiperparámetros, empleándose únicamente para la medición final.
+* **Partición y aislamiento de datos:** El corpus documental indexado (train/índice) se mantiene estrictamente separado del conjunto de evaluación. Se ha reservado un **set ciego de 48 preguntas** (`set_evaluacion_reservado.csv`; versión 2 corregida en `sprint-15/set_evaluacion_reservado_v2.csv`; superando el mínimo de 40 exigido en el brief) que **no** se utiliza durante el diseño de prompts, ajuste de *chunking* ni selección de hiperparámetros, empleándose únicamente para la medición final.
   
 ## 6. Modelos previstos
 1. **Baseline:** Recuperador léxico BM25 + respuesta extractiva directa.
