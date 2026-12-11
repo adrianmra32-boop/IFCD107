@@ -1,0 +1,7 @@
+# Probado con Python 3.13 (numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1). Rangos abiertos para que también instale en Python 3.14 (Windows).
+# Instalar con: python -m pip install -r demostrador/requirements.txt
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.6
+streamlit
+pytest
