@@ -9,3 +9,4 @@
 |---|---|---|
 | 11/12/2026 | `Nota_S16_Adrian_2026-12-11.md` | Instrucciones paso a paso para cerrar S16 antes de las 14:30 (demostrador, cuaderno de evaluación, riesgos, model card, vídeo, memoria, autoevaluaciones y etiqueta `v1.0-entrega`) |
 | 13/12/2026 | `Visto_bueno_S16_Adrian_2026-12-13.md` | Visto bueno final a la entrega S16 (`v1.0-entrega`), cifras y pendientes no bloqueantes |
+| 13/12/2026 | `Mensaje_S16_Adrian_2026-12-13.md` | Mensaje del docente: visto bueno y dos pendientes (vídeo, firma de borradores) |
