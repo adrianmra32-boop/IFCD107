@@ -16,7 +16,9 @@
 - `sprint-14/`: ficha, plan de datos, riesgos, `01_eda.ipynb`, `02_baseline.ipynb`, `set_evaluacion_reservado.csv` (48 preguntas, primera versión, **no se usa para decidir**; ya se midió una vez). La versión 2, con las preguntas rehechas el 10/12 y sin usar, está en `sprint-15/set_evaluacion_reservado_v2.csv`.
 - `sprint-15/`: `03_modelos.ipynb`, `registro.csv`, `modelo_candidato.joblib`, `metadatos.json`, `explicacion_modelo.png`, `justificacion_candidato.md`, `set_desarrollo.csv` (13 preguntas).
 - `src/recuperadores.py`: BM25, TF-IDF y la medida Hit@k.
-- `sprint-16/`, `sprint-17/`: pendientes.
+- `sprint-16/`: `04_evaluacion.ipynb` (evaluación final) y `README.md`.
+- `demostrador/`: chat Streamlit (`app.py`), lógica con «No consta» (`logica.py`) y 6 tests. Ejecutar: `streamlit run demostrador/app.py`; tests: `python -m pytest -q demostrador`.
+- `sprint-17/`: model card, riesgos y memoria de cierre (`MODEL_CARD.md`, `MEMORIA.md`).
 
 ## Cómo reproducir (Python 3.13)
 ```bash
@@ -34,7 +36,8 @@ Los cuadernos funcionan también ejecutados desde la raíz o desde su carpeta (b
 |---|---|---|
 | 14 | Ficha, plan de datos, riesgos, corpus, EDA, baseline, sets de preguntas | Referencia hecha (ver `LEEME_REFERENCIA.md`) |
 | 15 | Comparativa de recuperadores (13 filas), candidato, test una vez | Referencia hecha |
-| 16–17 | Evaluación, demostrador, memoria, defensa | Pendiente |
+| 16 | Evaluación (Hit@3 test v2 = 0,296), demostrador con «No consta» y 6 tests | Entregado (ver límites en `sprint-17/MODEL_CARD.md`) |
+| 17 | Model card, memoria | Entregado en borrador de referencia; vídeo y etiqueta `v1.0-entrega` pendientes (los hace Adrián) |
 
 ## Reglas
 - Nunca se suben claves, contraseñas ni datos personales.
